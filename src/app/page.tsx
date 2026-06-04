@@ -1,5 +1,5 @@
 "use client";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import socket from "./lib/socket";
 import Vote from "./vote/page";
 export const dynamic = "force-dynamic";
@@ -23,9 +23,5 @@ export default function HomePage() {
     };
   }, []);
 
-  return (
-    <Suspense>
-      {newPoll && <Vote poll={newPoll} onClose={() => setNewPoll(null)} />}
-    </Suspense>
-  );
+  return newPoll && <Vote poll={newPoll} onClose={() => setNewPoll(null)} />;
 }
